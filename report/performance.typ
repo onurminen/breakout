@@ -53,7 +53,7 @@ out whether adding more engine replicas makes the processing faster.
 The experiment pre-fills Kafka with the whole week to remove ingestion
 from the equation. This way the raw processing capacity of the engine
 is measured.
-The results are shown in table <engine-results1>.
+The results are shown in table @engine-results1.
 A single engine processes 3.62 million events per second and its
 goroutines spread across about seven cores. Two instances reach
 5 million and beyond that the throughput levels off at 5.5 million
@@ -79,7 +79,7 @@ events per second with the engines using about 10 of the 12 cores.
 *Experiment 2: CPU budget.* The second experiment measures 
 how does a single engine scale with more CPU cores.
 It is given 0.5, 1, 2, and 4 cores and the same metrics are measured
-as in experiment 1. The results are shown in table <engine-results2>.
+as in experiment 1. The results are shown in table @engine-results2.
 Throughput grows almost linearly at about 0.75M events/s per core up 
 to two cores and 0.64M per core at four. A partition per goroutine
 thus spreads the worker over the available cores with little
@@ -108,7 +108,7 @@ and as fast as it can, with one engine and the sink.
 Paced runs replay the night quickly as there is not many
 events at night time and then measure 10 minutes from 09:00.
 For max run the whole file is sent as fast as possible.
-The results in table <latency-results> show throughput,
+The results in table @latency-results show throughput,
 event latency, and window-result latency.
 As fast as possible, the whole pipeline processes about
 235,000 events per second, limited by ingestion, which is single
@@ -142,7 +142,7 @@ varies between runs (median 4.1-14.5 ms).
 We ran one 10-minute live profile at 1× replay speed, covering
 09:00--09:10 on Monday. The profile ran ingestion, one engine, the sink,
 Kafka, Postgres, Prometheus, Grafana, and the Kafka exporter, the API and
-UI were not started. Table <resource-profile> shows the results. Average CPU is
+UI were not started. Table @resource-profile shows the results. Average CPU is
 reported in logical-CPU equivalents, peak memory is the largest cAdvisor
 working-set value, and network and block I/O are totals over the 10-minute
 interval.
